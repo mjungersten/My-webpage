@@ -1,0 +1,185 @@
+:root {
+    --background: #14171c;                 /* djup, neutral skiffer */
+    --surface: #1d222a;                    /* kontaktkort & CV-rutor */
+    --banner1: rgba(56, 78, 108, 0.45);    /* lugn stål-/skifferblå toning */
+    --banner2: rgba(20, 23, 28, 0);        /* smälter sömlöst in i bakgrunden */
+    --accent: #d4a373;                     /* varm sand/koppar för ikoner & detaljer */
+    --text: #e4e6ea;                       /* mjukt bruten vit (aldrig skrikande) */
+    --text-muted: #9aa3b2;                 /* för t.ex. årtal & etiketter */
+    --shadow: rgba(197, 189, 119, 0.35);
+}
+
+html {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    background-color: var(--background);
+    position: absolute;
+    min-height: 100%;
+    min-width: 100%;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER SECTION */
+
+.banner.top {
+    display: flex;
+    flex-direction: row;
+    background-image: linear-gradient(to top, var(--banner2), var(--banner1));
+    height: 15em;
+    width: 100%;
+    position: relative;
+}
+
+.banner-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    align-items: flex-start;
+}
+
+.banner.side {
+    display: flex;
+    flex-direction: column;
+    background-image: linear-gradient(to left, var(--banner2), var(--banner1));
+    height: 100%;
+    width: 15em;
+    position: absolute;
+}
+
+.profile-pic-placeholder {
+    display: flex;
+    flex-direction: row;
+    width: 30em;
+    height: 30em;
+    padding: 4em;
+    border-radius: 2em;
+}
+
+.profile-pic-placeholder img {
+    border-top-left-radius: 8em;
+    border-top-right-radius: 2em;
+    border-bottom-left-radius: 2em;
+    border-bottom-right-radius: 8em;
+    border: 1px solid var(--accent);
+    box-shadow: 0.1px 0.1px 20px var(--shadow);
+}
+
+.title {
+    margin: 1.5em 0em 0em 0em;
+    font-size: 50px;
+    color: var(--text);
+    font-family: 'Lucida Bright';
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    border-radius: 2em;
+    box-shadow: 0.1px 0.1px 20px var(--shadow);
+}
+
+.card.contact-information {
+    font-size: 20px;
+    gap: 0.8em;
+    padding: 1.5em;
+    /* margin: 1em 0em 0em 0em; */
+    justify-content: center;
+}
+
+.card.qualities {
+    display: flex;
+    flex-direction: column;
+    margin: 15em 0em 0em 10em;
+    width: 40em;
+    height: 20em;
+}
+
+h2 {
+    padding: 1em 0em 1em 1.5em;
+    font-size: 30px;
+    font-family: 'Lucida Bright';
+}
+
+.qualities-list {
+    padding: 0em 0em 0em 3em;
+    font-size: 20px;
+    gap: 1em;
+    color: var(--text-muted)
+}
+
+.card.what-to-learn {
+    display: flex;
+    flex-direction: column;
+    margin: -2.5em 0em 0em 38em;
+    width: 35em;
+    height: 20em;
+    font-size: 20px;
+}
+
+.card.lia-info {
+    display: flex;
+    flex-direction: column;
+    margin: -2.5em 0em 0em 10em;
+    width: 40em;
+    height: 20em;
+}
+
+section > p {
+    padding: 0em 3em 0em 3em;
+    color: var(--text-muted);
+}
+
+.card:hover, .profile-pic-placeholder img:hover {
+    --accent: #73d480;
+    --shadow: rgba(122, 197, 119, 0.35);
+    border: 1px solid var(--accent);
+}
+
+.card.checkbox-container {
+    padding: 0.2em 0em 0em 0em;
+    position: relative;
+    font-size: 25px;
+    border-radius: 0.2em;
+
+    #checkbox { display: none; }
+
+    .alternatives { 
+        visibility: hidden;
+        height: 0;
+     }
+
+    input[type="checkbox"]:checked ~ .alternatives {
+        visibility: visible;
+        gap: 1em;
+        padding: 1em 2em 1em 1em;
+        border-radius: 0.2em;
+        box-shadow: 0.1px 0.1px 20px orangered;
+        border: 1px solid orangered;
+        top: 105%;
+        height: inherit;
+        width: 100%;
+        
+        position: absolute;
+        transition: all 0.3s;
+    }
+}
+
+.label {
+    padding: 0.5em 4em;
+    cursor: pointer;
+}
+
+
+
+
